@@ -7,6 +7,12 @@ using EventBookingAPI.Data;
 [Route("api/[controller]")]
 public class EventsController : ControllerBase
 {
+    private readonly IEventService _eventService;
+
+public EventsController(IEventService eventService)
+{
+    _eventService = eventService;
+}
     private readonly ApplicationDbContext _context;
     private readonly IMapper _mapper;
 
